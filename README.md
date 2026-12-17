@@ -125,7 +125,7 @@ Every 3 s clip of a recording is scored, and the mean probability is compared wi
 | Clips | mono, resample to **16 kHz**, remove silence (> 30 dB below the peak), peak normalization, cut into **3 s** clips (remainders < 1.5 s are dropped, longer ones padded) |
 | Spectrograms | log-mel, **64 mel bands**, window 1024 (64 ms), hop 256 (16 ms) → array **64 × 188** |
 | Split | **class 0 by speaker** (strangers in val/test are never seen in training), **class 1 by recording** within each allowed speaker (every allowed person in all parts, different sessions); ≈ 70 / 15 / 15 of the recordings, seed 42, built on `metadata.csv` so it is the same for all preprocessing variants (`src/model/split.py`) |
-| Model | config-driven CNN (P3, `configs/architecture`, see `P3_RESULTS.md`); final: `depth_4_dropout_01` (4 conv blocks 16–32–64–128, dropout 0.1, 0.8 M parameters), saved as `models/best.pt`. Baseline of Milestone 1: CNN from the PyTorch CIFAR10 tutorial |
+| Model | config-driven CNN (P3, `configs/architecture`, see `docs/P3_RESULTS.md`); final: `depth_4_dropout_01` (4 conv blocks 16–32–64–128, dropout 0.1, 0.8 M parameters), saved as `models/best.pt`. Baseline of Milestone 1: CNN from the PyTorch CIFAR10 tutorial |
 | Training | Adam (lr 0.001), batch 16, 30 epochs, class-weighted cross-entropy, augmentation of the training set with white noise (10–30 dB SNR) and time shift; the epoch with the best validation macro F1 is saved |
 | Decision | accept if p(allowed) ≥ threshold; threshold = EER point of the validation set (`src/model/evaluate.py`) |
 
@@ -138,7 +138,7 @@ Every 3 s clip of a recording is scored, and the mean probability is compared wi
 - **Split:** strangers are split **by speaker** (people in val/test are never heard in training); allowed people
   are split **by recording**, so every allowed person appears in all parts with different sessions.
 - **Imbalance** of about 1 : 5 (49 vs. 233 min) is handled with a class-weighted loss.
-- File names follow `{class}_{speaker}_{n}`, e.g. `1_Victor_2.wav` (see [data_format_spec.md](data_format_spec.md)).
+- File names follow `{class}_{speaker}_{n}`, e.g. `1_Victor_2.wav` (see [docs/data_format_spec.md](docs/data_format_spec.md)).
 
 ## Results
 
@@ -222,7 +222,7 @@ Milestone 1 results (77 recordings, old labels) are kept in `notebooks/02_traini
 <details>
 <summary><b>Architecture ablations (P3)</b></summary>
 
-Layers, BatchNorm placement, skip connections, dropout, activation × init: see [`P3_RESULTS.md`](P3_RESULTS.md)
+Layers, BatchNorm placement, skip connections, dropout, activation × init: see [`docs/P3_RESULTS.md`](docs/P3_RESULTS.md)
 and [`results/p3_architectures.csv`](results/p3_architectures.csv).
 
 </details>
@@ -356,6 +356,8 @@ results/          p2_experiments_depth4.csv (#1, #2, final split), p2_experiment
 models/           trained networks (generated, not in git) – except best.pt + best.json (model and thresholds of the demo)
 demo_api/         Bunker 7 FastAPI live-predict service
 frontend/         Bunker 7 Vite + React UI
+docs/             P3_RESULTS.md (architecture ablations), data_format_spec.md (naming rules), images/ (README figures)
+report/           LaTeX report (main.tex, sections/, figures/) and the built main.pdf
 ```
 
 </details>

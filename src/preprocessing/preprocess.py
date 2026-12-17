@@ -1,4 +1,4 @@
-"""Preprocessing: data/wav -> clips -> spectrograms (see data_format_spec.md).
+"""Preprocessing: data/wav -> clips -> spectrograms (see docs/data_format_spec.md).
 
 Prerequisite: src/tools/SoundFileConverter.py converted data/raw to data/wav
 and src/tools/CSVMaker.py wrote data/metadata.csv.
