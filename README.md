@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎙️ Voice Intercom
+# Voice Intercom
 
 **Speaker recognition with a CNN trained from scratch on log-mel spectrograms**
 
@@ -15,13 +15,13 @@
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 ![Jupyter](https://img.shields.io/badge/Jupyter-notebooks-F37626?logo=jupyter&logoColor=white)
 
-[📄 Report (PDF)](report/main.pdf) · [🚪 Demo](#-demo-bunker-7) · [📊 Results](#-results) · [⚡ Quick start](#-quick-start)
+[Report (PDF)](report/main.pdf) · [Demo](#demo-bunker-7) · [Results](#results) · [Quick start](#quick-start)
 
 <img src="docs/images/demo_bunker.jpg" alt="Bunker 7 demo: a vault door waiting for a voice" width="720">
 
 </div>
 
-## 🧭 About
+## About
 
 Access to our floor is restricted by a door with a voice intercom. A person speaks into the microphone,
 and the system decides whether to open the door.
@@ -32,23 +32,23 @@ The class depends only on **who** is speaking, not on **what** is said.
 
 | Class | Meaning | Who |
 |:---:|---|---|
-| **1** | ✅ allowed | Victor, Ulyana, Inigo, Mohammed, Damian, Obama |
-| **0** | ⛔ not allowed | everyone else |
+| **1** | allowed | Victor, Ulyana, Inigo, Mohammed, Damian, Obama |
+| **0** | not allowed | everyone else |
 
 Introduction to Machine Learning, academic year 2026/2027.
 
-## ✨ Highlights
+## Highlights
 
 | | |
 |---|---|
-| 🗂️ **Dataset** | 965 recordings, 282 min of speech: 121 allowed / 844 not-allowed recordings |
-| 🧠 **Model** | 4-block CNN (16–32–64–128 channels, dropout 0.1, **0.8 M parameters**), trained from scratch |
-| 🎯 **Test set** | **EER 0.074 · macro F1 0.879** · FAR 0.094 · FRR 0.047 |
-| 🚪 **Demo, whole recordings** | no allowed person denied, **3 of 89** stranger recordings admitted (FAR 0.034) |
-| 🎲 **Uncertainty** | 30× MC dropout: unsure cases get *"please repeat"* instead of a wrong decision |
-| 🔊 **Robustness** | most robust model to white noise: EER 0.106 at 10 dB SNR (ResNet18: 0.30–0.38) |
+| **Dataset** | 965 recordings, 282 min of speech: 121 allowed / 844 not-allowed recordings |
+| **Model** | 4-block CNN (16–32–64–128 channels, dropout 0.1, **0.8 M parameters**), trained from scratch |
+| **Test set** | **EER 0.074 · macro F1 0.879** · FAR 0.094 · FRR 0.047 |
+| **Demo, whole recordings** | no allowed person denied, **3 of 89** stranger recordings admitted (FAR 0.034) |
+| **Uncertainty** | 30× MC dropout: unsure cases get *"please repeat"* instead of a wrong decision |
+| **Robustness** | most robust model to white noise: EER 0.106 at 10 dB SNR (ResNet18: 0.30–0.38) |
 
-## 🚪 Demo: Bunker 7
+## Demo: Bunker 7
 
 A cartoon bunker in the browser. Tap the mic and speak for 5 seconds:
 **ADMIT** plays the *Earth saved* cutscene, **DENY** plays *Earth doomed*,
@@ -59,7 +59,7 @@ and **REPEAT** / **NO SPEECH** keep the door shut and show a hint.
   <img src="docs/images/demo_admit.jpg" alt="ADMIT: Earth saved" width="32%">
   <img src="docs/images/demo_deny.jpg" alt="DENY: Earth doomed" width="32%">
 </p>
-<p align="center"><sub>waiting for a voice · ✅ ADMIT · ⛔ DENY</sub></p>
+<p align="center"><sub>waiting for a voice · ADMIT · DENY</sub></p>
 
 ```bash
 # terminal 1: API
@@ -84,19 +84,19 @@ python -m src.demo path/to/recording.m4a      # decide for an audio file
 
 On macOS, allow microphone access for the terminal, Jupyter or the browser.
 
-## ⚙️ How it works
+## How it works
 
 ```mermaid
 flowchart LR
-    A["🎤 Audio<br/>any format"] --> B["WAV, mono<br/>16 kHz"]
+    A["Audio<br/>any format"] --> B["WAV, mono<br/>16 kHz"]
     B --> C["Silence removed<br/>3 s clips"]
     C --> D["Log-mel spectrogram<br/>64 × 188"]
     D --> E["CNN<br/>4 conv blocks"]
     E --> F["30× MC dropout<br/>mean p(allowed)"]
     F --> G{"vs. validation<br/>EER threshold"}
-    G -->|above| H["✅ ADMIT"]
-    G -->|below| I["⛔ DENY"]
-    G -->|near| J["🔁 please repeat"]
+    G -->|above| H["ADMIT"]
+    G -->|below| I["DENY"]
+    G -->|near| J["please repeat"]
 ```
 
 Every 3 s clip of a recording is scored, and the mean probability is compared with the threshold chosen at the
@@ -117,7 +117,7 @@ Every 3 s clip of a recording is scored, and the mean probability is compared wi
 
 </details>
 
-## 🗂️ Data
+## Data
 
 <p align="center"><img src="docs/images/p1_dataset.png" alt="Recording minutes per class and per allowed speaker" width="90%"></p>
 
@@ -126,7 +126,7 @@ Every 3 s clip of a recording is scored, and the mean probability is compared wi
 - **Imbalance** of about 1 : 5 (49 vs. 233 min) is handled with a class-weighted loss.
 - File names follow `{class}_{speaker}_{n}`, e.g. `1_Victor_2.wav` (see [data_format_spec.md](data_format_spec.md)).
 
-## 📊 Results
+## Results
 
 Final split, 30 epochs, metrics on the **test set at the validation EER threshold**.
 Details, plots and findings: [`notebooks/05_training_evaluation.ipynb`](notebooks/05_training_evaluation.ipynb).
@@ -230,7 +230,7 @@ allowed validation clips a cost-weighted threshold would be unstable. In the dem
 
 </details>
 
-## ⚡ Quick start
+## Quick start
 
 Run all commands from the repository root.
 
@@ -346,7 +346,7 @@ frontend/         Bunker 7 Vite + React UI
 
 </details>
 
-## ⚠️ Known limitations
+## Known limitations
 
 - **Class imbalance:** 121 allowed vs. 844 not-allowed recordings (49 vs. 233 min, ≈ 1 : 5), handled with a class-weighted loss.
 - **Uneven allowed speakers:** Damian has 51 recordings, Victor only 8; the final model makes most of its rejection errors on
@@ -364,7 +364,7 @@ frontend/         Bunker 7 Vite + React UI
   All of them use the final split (`p2_experiments_depth4.csv`, `p3_architectures.csv`, `p4_*.csv`); only the
   Milestone 2 table above and the error analysis of notebook 04 use the previous split.
 
-## 👥 Team
+## Team
 
 | | Role |
 |---|---|
