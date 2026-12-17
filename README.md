@@ -17,7 +17,7 @@
 
 [Report (PDF)](report/main.pdf) · [Demo](#demo-bunker-7) · [Results](#results) · [Quick start](#quick-start)
 
-<img src="docs/images/demo_bunker.jpg" alt="Bunker 7 demo: a vault door waiting for a voice" width="720">
+<img src="docs/images/demo_bunker.jpg" alt="Bunker 7 demo: the start screen" width="720">
 
 </div>
 
@@ -54,12 +54,26 @@ A cartoon bunker in the browser. Tap the mic and speak for 5 seconds:
 **ADMIT** plays the *Earth saved* cutscene, **DENY** plays *Earth doomed*,
 and **REPEAT** / **NO SPEECH** keep the door shut and show a hint.
 
-<p align="center">
-  <img src="docs/images/demo_bunker.jpg" alt="Waiting for a voice" width="32%">
-  <img src="docs/images/demo_admit.jpg" alt="ADMIT: Earth saved" width="32%">
-  <img src="docs/images/demo_deny.jpg" alt="DENY: Earth doomed" width="32%">
-</p>
-<p align="center"><sub>waiting for a voice · ADMIT · DENY</sub></p>
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/demo_listening.jpg" alt="Listening: the mic records 5 s"></td>
+    <td width="50%"><img src="docs/images/demo_scanning.jpg" alt="Verifying the voiceprint"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>1. Listening: 5 s of speech are recorded</sub></td>
+    <td align="center"><sub>2. The model scores the recording</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/demo_admit.jpg" alt="ADMIT: Earth saved"></td>
+    <td width="50%"><img src="docs/images/demo_deny.jpg" alt="DENY: Earth doomed"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>3a. Team member (test recording): ADMIT, p(allowed) 0.99</sub></td>
+    <td align="center"><sub>3b. Stranger (test recording): DENY, p(allowed) 0.00</sub></td>
+  </tr>
+</table>
+
+<sub>Real screenshots of the running demo with test-set recordings as microphone input.</sub>
 
 ```bash
 # terminal 1: API
